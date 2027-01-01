@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-labelledby="title">
+<title id="title">29 public non-fork repositories by primary language. JavaScript 14, TypeScript 9, C# 2, Java 2, HTML 1, Unclassified 1</title>
+<style>
+@keyframes orbit {to {transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference) {.orbit {animation:orbit 16s linear infinite}}
+</style>
+<rect width="1000" height="300" fill="#0b201c"/>
+<g transform="translate(176 150)">
+<circle r="118" fill="none" stroke="#49705e" stroke-dasharray="2 6"/>
+<g class="orbit"><path fill="#fffbd8" d="M0 -134Q1 -119 12 -118Q1 -117 0 -102Q-1 -117 -12 -118Q-1 -119 0 -134"/></g>
+<g text-anchor="middle" fill="#faf9f5"><text y="11" font-family="Georgia,serif" font-size="75">29</text>
+<text y="46" font-family="monospace" font-size="19" letter-spacing="2">REPOS</text></g>
+</g>
+<g font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#faf9f5">
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#d7fa52" stroke-width="10" stroke-dasharray="47.876 100" stroke-dashoffset="0.000" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 47.5)">
+<text y="11">JavaScript</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="344.00" height="10" rx="5" fill="#d7fa52"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">14</text></g>
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#a2dbba" stroke-width="10" stroke-dasharray="30.634 100" stroke-dashoffset="-48.276" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 88.5)">
+<text y="11">TypeScript</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="221.14" height="10" rx="5" fill="#a2dbba"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">9</text></g>
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#ffc885" stroke-width="10" stroke-dasharray="6.497 100" stroke-dashoffset="-79.310" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 129.5)">
+<text y="11">C#</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="49.14" height="10" rx="5" fill="#ffc885"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">2</text></g>
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#a4caff" stroke-width="10" stroke-dasharray="6.497 100" stroke-dashoffset="-86.207" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 170.5)">
+<text y="11">Java</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="49.14" height="10" rx="5" fill="#a4caff"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">2</text></g>
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#c6afe9" stroke-width="10" stroke-dasharray="3.048 100" stroke-dashoffset="-93.103" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 211.5)">
+<text y="11">HTML</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="24.57" height="10" rx="5" fill="#c6afe9"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">1</text></g>
+<circle cx="176" cy="150" r="98" pathLength="100" fill="none" stroke="#96ada4" stroke-width="10" stroke-dasharray="3.048 100" stroke-dashoffset="-96.552" transform="rotate(-90 176 150)"/>
+<g transform="translate(330 252.5)">
+<text y="11">Unclassified</text>
+<rect x="222" y="-5" width="344" height="10" rx="5" fill="#29473c"/>
+<rect x="222" y="-5" width="24.57" height="10" rx="5" fill="#96ada4"/>
+<text x="630" y="11" text-anchor="end" font-family="monospace">1</text></g>
+</g></svg>
