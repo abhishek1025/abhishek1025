@@ -1,16 +1,10 @@
 query($endCursor: String) {
   user(login: "abhishek1025") {
     followers { totalCount }
-    contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { contributionCount } }
-      }
-    }
     repositories(first: 50, after: $endCursor, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: {field: NAME, direction: ASC}) {
       pageInfo { hasNextPage endCursor }
       nodes {
-        name stargazerCount pushedAt
+        name pushedAt
         languages(first: 30, orderBy: {field: SIZE, direction: DESC}) {
           totalSize
           edges { size node { name } }

@@ -10,7 +10,8 @@ on:
       - scripts/galaxy.py
       - scripts/profile.graphql
       - assets/fonts/space-grotesk.woff2
-      - assets/avatar.png
+      - scripts/art/astronaut.svg
+      - assets/tech/*.svg
       - .github/workflows/galaxy.yml
 
 permissions:

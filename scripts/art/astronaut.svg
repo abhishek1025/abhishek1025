@@ -1,0 +1,69 @@
+<g xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="suit" x1=".15" y1="0" x2=".85" y2="1">
+    <stop stop-color="#fffef1"/><stop offset=".42" stop-color="#e4efff"/><stop offset=".7" stop-color="#9eb9df"/><stop offset="1" stop-color="#556c9d"/>
+  </linearGradient>
+  <radialGradient id="shell" cx=".24" cy=".23" r=".78">
+    <stop stop-color="#fff"/><stop offset=".56" stop-color="#e9f2ff"/><stop offset=".86" stop-color="#93abd3"/><stop offset="1" stop-color="#5f72ab"/>
+  </radialGradient>
+  <linearGradient id="visor" x1=".24" y1="0" x2=".45" y2="1">
+    <stop stop-color="#573b7f"/><stop offset=".32" stop-color="#231e50"/><stop offset=".66" stop-color="#0b1435"/><stop offset=".88" stop-color="#126c9e"/><stop offset="1" stop-color="#74e7ff"/>
+  </linearGradient>
+  <linearGradient id="lid" x2=".8" y2="1">
+    <stop stop-color="#88b7e7"/><stop offset=".5" stop-color="#455d8a"/><stop offset="1" stop-color="#243357"/>
+  </linearGradient>
+  <radialGradient id="screen"><stop stop-color="#60f5ff" stop-opacity=".65"/><stop offset="1" stop-color="#50caff" stop-opacity="0"/></radialGradient>
+  <path id="glint" d="M0 -9Q1 -1 7 0Q1 1 0 9Q-1 1 -7 0Q-1 -1 0 -9"/>
+</defs>
+<ellipse cx="121" cy="128" rx="126" ry="130" fill="url(#screen)" opacity=".23"/>
+<g fill="#ffdc88" class="glint"><use href="#glint" x="43" y="68"/><use href="#glint" transform="translate(203 193) scale(.58)"/></g>
+<g fill="#a2dbff" class="glint" style="animation-delay:-1.7s"><use href="#glint" x="199" y="45"/><use href="#glint" transform="translate(66 19) scale(.56)"/><use href="#glint" transform="translate(145 235) scale(.7)"/></g>
+<g class="float" stroke="#142343" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Tether and oxygen pack -->
+  <path d="M170 123C225 90 241 139 211 151S171 216 222 223" fill="none" stroke="#829cc5" stroke-width="2.3"/>
+  <g transform="rotate(-12 171 132)">
+    <rect x="146" y="92" width="44" height="82" rx="10" fill="url(#suit)"/>
+    <path d="M181 104V159M186 119H177M186 125H177M186 131H177" stroke="#536f9b" stroke-width="2"/>
+    <path d="M180 92V74" stroke="#b0cae8"/><circle cx="180" cy="73" r="4" fill="#ffc867"/>
+  </g>
+  <!-- Bent legs and boots -->
+  <path d="M134 161L91 146Q77 142 67 156L40 194L64 205L90 179L124 196Z" fill="url(#suit)"/>
+  <path d="M48 180L70 194L64 203L41 188Z" fill="#f3a843"/>
+  <path d="M44 187L65 203L57 215L19 193Q14 176 30 179Z" fill="url(#suit)"/>
+  <path d="M18 189L58 212L54 218L15 195Z" fill="#46577d"/>
+  <path d="M164 160Q177 198 140 205L115 194L101 227L73 216L85 177Q90 158 109 163L133 173Z" fill="url(#suit)"/>
+  <path d="M90 188L110 195M87 195L108 202" fill="none" stroke="#748eb7" stroke-width="2"/>
+  <path d="M80 205L107 215L103 224L77 214Z" fill="#ffb844"/>
+  <path d="M78 214L104 224L99 241L51 228Q47 211 64 213Z" fill="url(#suit)"/>
+  <path d="M50 225L100 238L98 245L48 232Z" fill="#4a618d"/>
+  <!-- Pressure suit -->
+  <path d="M105 105Q86 115 95 141L107 168L135 183Q158 186 173 165L165 110Q152 93 105 105Z" fill="url(#suit)"/>
+  <path d="M130 177Q149 181 171 162L174 171Q155 191 133 187Z" fill="#435984"/>
+  <path d="M101 112Q84 113 82 132L71 139L84 156L108 139Z" fill="url(#suit)"/>
+  <rect x="103" y="116" width="32" height="25" rx="5" fill="#536988" transform="rotate(-10 119 128)"/>
+  <path d="M109 125L124 122" stroke="#7becff"/><path d="M111 132L116 131" stroke="#ffc964"/>
+  <!-- Helmet and gold visor seal -->
+  <path d="M99 94Q124 116 158 93L161 103Q124 126 99 105Z" fill="#8198c1"/>
+  <g transform="rotate(-8 127 65)">
+    <circle cx="127" cy="64" r="47" fill="url(#shell)"/>
+    <path d="M86 48C101 34 144 34 153 53C161 70 147 94 121 98C93 102 78 85 78 68Q77 55 86 48Z" fill="#ffca66"/>
+    <path d="M88 52C103 39 140 40 148 55C154 70 141 89 120 93C96 97 83 82 83 68Q82 58 88 52Z" fill="url(#visor)" stroke-width="2"/>
+    <path d="M91 64Q94 51 114 50" fill="none" stroke="#effbff" stroke-width="4"/>
+    <path d="M94 82Q108 74 125 78T145 70" stroke="#84eaff" stroke-width="1.4" fill="none"/>
+    <g stroke="none" fill="#f9f2d1"><use href="#glint" transform="translate(129 59) scale(.49)"/><circle cx="112" cy="68" r="1.6"/><circle cx="139" cy="65" r="1"/></g>
+    <rect x="154" y="54" width="20" height="33" rx="9" fill="url(#suit)"/>
+    <path d="M164 64V76" stroke="#f4ab4e" stroke-width="5"/>
+  </g>
+  <!-- Near sleeve, cuff and glove -->
+  <path d="M138 125Q141 102 160 110Q173 114 173 135L167 155Q162 164 131 162L125 143L144 137Z" fill="url(#suit)"/>
+  <circle cx="157" cy="124" r="9" fill="#354f82" stroke-width="1.6"/><path d="M152 127L157 118L162 127L157 125Z" fill="#ffcd69" stroke="none"/>
+  <path d="M130 141L139 139L144 161L133 163Z" fill="#ffb646"/>
+  <g class="typing"><path d="M131 144Q116 137 108 148L103 158L133 160Z" fill="#dbeaff"/></g>
+  <ellipse class="screen" cx="93" cy="130" rx="58" ry="55" fill="url(#screen)" stroke="none"/>
+  <!-- Laptop -->
+  <path d="M74 165L137 156L144 161L139 166L76 173Z" fill="#a9cbeb"/>
+  <path d="M37 123L91 118L111 168L57 174Z" fill="url(#lid)"/>
+  <path d="M41 125L89 121L106 165" stroke="#a8edff" fill="none" stroke-width="2"/>
+  <path d="M67 142L62 147L70 150M80 141L87 145L82 150M74 152L76 139" stroke="#dcf8ff" stroke-width="2.6" fill="none"/>
+</g>
+</g>

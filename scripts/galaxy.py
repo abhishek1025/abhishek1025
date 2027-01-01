@@ -3,6 +3,7 @@
 from base64 import b64encode
 from collections import Counter
 from typing import NamedTuple
+from textwrap import wrap
 from html import escape
 import json
 import math
@@ -20,7 +21,7 @@ class Project(NamedTuple):
     slug: str
     repo: str | None
     category: str
-    description: tuple[str, str]
+    description: tuple[str, ...]
     stack: str
 
 
@@ -29,8 +30,12 @@ FEATURED = [
         "Camp Inspection",
         "camp",
         None,
-        "Field operations",
-        ("Inspectors can retry a failed save", "without duplicating a report."),
+        "Freelance · Qatar",
+        (
+            "Inspectors log evidence and track repairs.",
+            "A submission key prevents duplicate",
+            "reports when a connection drops.",
+        ),
         "React · Express · MongoDB",
     ),
     Project(
@@ -38,7 +43,11 @@ FEATURED = [
         "draw",
         "Draw-Together",
         "Real-time collaboration",
-        ("Undo a sketch edit without erasing", "a teammate’s changes."),
+        (
+            "A shared whiteboard syncs edits over",
+            "WebSockets. Undo checks each shape",
+            "to protect teammates’ later edits.",
+        ),
         "Next.js · WebSockets · PostgreSQL",
     ),
     Project(
@@ -46,7 +55,11 @@ FEATURED = [
         "hub",
         "dev-hub",
         "Community Q&A",
-        ("Votes and post age rank questions", "for developers in Nepal."),
+        (
+            "A Q&A site for developers in Nepal ranks",
+            "posts by votes and age. Each vote updates",
+            "the author’s reputation in one transaction.",
+        ),
         "React · Node.js · MongoDB",
     ),
     Project(
@@ -54,14 +67,18 @@ FEATURED = [
         "auth",
         "dynamic-authorization-system",
         "API permissions",
-        ("Grant read access to a tax record", "without allowing edits or deletion."),
+        (
+            "The .NET API checks each action on a",
+            "resource separately. A user can read a tax",
+            "record without permission to change it.",
+        ),
         "ASP.NET Core · Dapper · SQL Server",
     ),
 ]
 ASSETS = ROOT / "assets"
 OUTPUT = ASSETS / "solar"
 FONT = b64encode((ASSETS / "fonts/space-grotesk.woff2").read_bytes()).decode()
-PORTRAIT = b64encode((ASSETS / "avatar.png").read_bytes()).decode()
+ASTRONAUT = (ROOT / "scripts/art/astronaut.svg").read_text()
 GOLD = "#ffd066"
 WHITE = "#e7eef9"
 MUTED = "#a7b9d4"
@@ -96,11 +113,146 @@ def rect(x, y, w, h, fill, r=4):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}"/>'
 
 
-def avatar(x, y, r):
-    return (
-        circle(x, y, r + 4, GOLD)
-        + f'<image x="{x-r}" y="{y-r}" width="{2*r}" height="{2*r}" href="data:image/png;base64,{PORTRAIT}"/>'
+SUIT_MOTION = """
+@keyframes float{0%,100%{transform:translateY(-6px) rotate(-2deg)}50%{transform:translateY(7px) rotate(2deg)}}
+@keyframes typing{50%{transform:translate(1px,-3px)}}
+@keyframes shine{50%{opacity:.32}}
+.float{transform-origin:120px 130px;animation:float 7s ease-in-out infinite}
+.typing{animation:typing .75s ease-in-out infinite}
+.screen,.glint{animation:shine 3.5s ease-in-out infinite}
+"""
+
+
+def astronaut(x, y, scale):
+    return f'<g transform="translate({x} {y}) scale({scale})">{ASTRONAUT}</g>'
+
+
+SUN_MOTION = """
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes radiate{50%{opacity:.76;transform:scale(1.1)}}
+@keyframes ember{0%{transform:translateX(37px);opacity:0}25%{opacity:.95}100%{transform:translateX(64px);opacity:0}}
+.corona{animation:radiate 5s ease-in-out infinite}
+.plasma{animation:spin 46s linear infinite}
+.ember{animation:ember 4s ease-out infinite}
+"""
+
+
+def sun():
+    rng = random.Random(17)
+    # Keep the original surface texture after removing the flare layer.
+    rng.getrandbits(32 * 27)
+    parts = [
+        """<defs>
+<radialGradient id="corona">
+<stop stop-color="#fff0a1"/><stop offset=".33" stop-color="#ffb228" stop-opacity=".85"/>
+<stop offset=".5" stop-color="#ff8b14" stop-opacity=".28"/><stop offset="1" stop-color="#ff9f29" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="surface" cx=".43" cy=".39" r=".63">
+<stop stop-color="#fff9ba"/><stop offset=".48" stop-color="#ffdf5d"/><stop offset=".8" stop-color="#ffac21"/><stop offset=".97" stop-color="#f87013"/><stop offset="1" stop-color="#ffe278"/>
+</radialGradient>
+</defs><g class="corona"><circle r="108" fill="url(#corona)"/></g>"""
+    ]
+    for i in range(14):
+        parts.append(
+            f'<g transform="rotate({i*137})"><g class="ember" style="animation-delay:-{i*.71}s">{circle(0,0,.85,"#ffcf62")}</g></g>'
+        )
+    parts.append(
+        '<circle r="39" fill="url(#surface)" stroke="#ffe47e" stroke-width="1.3"/><g class="plasma">'
     )
+    # Short tangent strokes give the rotating surface a granular texture.
+    for color, opacity in [("#fff7af", 0.6), ("#ed6600", 0.24), ("#fffcdb", 0.42)]:
+        strokes = []
+        for _ in range(110):
+            angle = rng.random() * math.tau
+            radius = 36 * math.sqrt(rng.random())
+            length = rng.uniform(0.4, 3)
+            x, y = math.cos(angle), math.sin(angle)
+            strokes.append(
+                f"M{x*radius:.1f} {y*radius:.1f}l{-y*length:.1f} {x*length:.1f}"
+            )
+        parts.append(
+            f'<path d="{"".join(strokes)}" stroke="{color}" opacity="{opacity}" stroke-width="1.3" stroke-linecap="round"/>'
+        )
+    return "".join(parts) + "</g>"
+
+
+STAR_MOTION = """
+@keyframes shimmer{0%,100%{opacity:.32;transform:scale(.78)}50%{opacity:1;transform:scale(1.12)}}
+@keyframes drift{to{transform:translate(var(--dx),var(--dy))}}
+.starlight{animation:shimmer var(--cycle) ease-in-out var(--phase) infinite}
+.drifting{animation:drift var(--travel) ease-in-out var(--phase) infinite alternate}
+"""
+
+# Stagger passes across the 21-second cycle. Mobile variants share their panel's slot.
+METEOR_DELAYS = {
+    "profile": 1,
+    "transmission": 3,
+    "camp": 5.6,
+    "planets": 8.1,
+    "auth": 11,
+    "draw": 13.8,
+    "mission": 16.5,
+    "hub": 19,
+}
+
+METEOR_MOTION = """
+@keyframes meteor{
+  0%{opacity:0;transform:translate(0,0)}
+  1.5%{opacity:.78}
+  5.5%,100%{opacity:0;transform:translate(-126px,47px)}
+}
+.meteor{animation:meteor 21s linear var(--delay) infinite}
+"""
+
+
+def animate_stars(name, stars, width):
+    # A separate seeded stream preserves all star positions across daily builds.
+    rng = random.Random("motion-" + name)
+    moving = stars.copy()
+    for i in rng.sample(range(len(stars)), round(0.55 * len(stars))):
+        node = ElementTree.fromstring(stars[i])
+        x, y = int(node.get("cx")), int(node.get("cy"))
+        depth = float(node.get("r")) * float(node.get("opacity"))
+        phase = -rng.uniform(0, 25)
+        cycle = rng.uniform(2.8, 5.4)
+        travel = 16 - 8 * depth
+        dx = (16 + 21 * depth) * (-1 if x > width - 40 else 1)
+        dy = abs(dx) * (0.36 if y < 18 else -0.36)
+        radius = round(1.05 + 0.85 * depth, 2)
+        glow = circle(0, 0, round(radius * 3.6, 2), "url(#star-glow)")
+        core = circle(0, 0, radius, "#eef6ff", round(0.74 + 0.25 * depth, 2))
+        moving[i] = (
+            f'<g transform="translate({x} {y})" style="--phase:{phase:.2f}s">'
+            f'<g class="drifting" style="--travel:{travel:.1f}s;--dx:{dx:.1f}px;--dy:{dy:.1f}px">'
+            f'<g class="starlight" style="--cycle:{cycle:.2f}s">{glow}{core}</g></g></g>'
+        )
+    moving.insert(
+        0,
+        """<defs><radialGradient id="star-glow">
+<stop stop-color="#bcdcff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#82bcff" stop-opacity="0"/>
+</radialGradient></defs>""",
+    )
+    section = name.removesuffix("-mobile")
+    # Shorter paths pass through the gaps around compact titles and artwork.
+    x, y, scale = width - 48, 14, 1
+    if name == "profile-mobile":
+        x, y, scale = 310, 6, 0.76
+    elif section == "profile":
+        x = 680
+    elif section in {"camp", "draw", "hub", "auth"}:
+        x, y, scale = 410, 62, 0.75
+    moving.append(
+        f"""<defs><linearGradient id="trail">
+<stop stop-color="#f2f7ff"/><stop offset="1" stop-color="#89baff" stop-opacity="0"/>
+</linearGradient></defs>
+<g transform="translate({x} {y}) scale({scale})">
+<g class="meteor" opacity="0" style="--delay:{METEOR_DELAYS[section]}s">
+<path d="M0 -1L62 -25L0 1Z" fill="url(#trail)"/>
+<circle r="1.6" fill="#f4faff"/>
+</g></g>"""
+    )
+    return "".join(moving), STAR_MOTION + METEOR_MOTION
 
 
 def panel(name, title, body, height, width=932, css="", hero=False):
@@ -137,9 +289,13 @@ text{{font-family:"Space Grotesk Variable",Arial,sans-serif;font-synthesis:none;
 </g>
 </svg>
 """
-    if css:
+    if css or not hero:
         ElementTree.fromstring(svg)
         (OUTPUT / f"{name}-static.svg").write_text(svg)
+        if not hero:
+            animated, sparkle_css = animate_stars(name, stars, width)
+            svg = svg.replace("".join(stars), animated, 1)
+            css += sparkle_css
         svg = svg.replace(
             "</style>",
             "\n@media(prefers-reduced-motion:no-preference){\n" + css + "\n}\n</style>",
@@ -306,7 +462,7 @@ def solar_system(repos, ranked, mobile=False):
             + text(10, -5, name, 17 if mobile else 13, WHITE, 500)
             + "</g></g></g>"
         )
-    parts.extend(['<g transform="translate(466 286)">', avatar(0, 0, 37)])
+    parts.extend(['<g transform="translate(466 286)">', sun()])
     for i, (lang, _) in enumerate(ranked[:5]):
         parts.append(planet(i, lang, labels[i], initial[i], mobile))
     parts.append("</g>")
@@ -335,38 +491,51 @@ def solar_system(repos, ranked, mobile=False):
         "Abhishek’s solar system · " + ", ".join(labels),
         "".join(parts),
         550,
-        css=css + fades,
+        css=css + fades + SUN_MOTION,
         hero=True,
     )
 
 
+def lines(x, y, copy, size=18, leading=26):
+    return "".join(
+        text(x, y + i * leading, line, size, "#c4cfe1", 430)
+        for i, line in enumerate(copy)
+    )
+
+
 def profile(user, repos):
-    stats = [
-        f"{user['followers']['totalCount']} followers",
-        f"{len(repos)} public repositories",
-    ]
-    stars = sum(r["stargazerCount"] for r in repos)
-    if stars:
-        stats.append(f"{stars} stars")
-    body = caption("THE SUN") + text(
-        38, 109, "Abhishek Shrestha", 36, WHITE, 660, spacing=-1.1
+    stats = f"{user['followers']['totalCount']} followers  ·  {len(repos)} public repositories"
+    title = "Abhishek Shrestha · Software Developer · Melbourne, Australia"
+    body = caption("THE SUN", 38, 43) + text(
+        38, 94, "Abhishek Shrestha", 36, WHITE, 660, spacing=-1.1
     )
     body += text(
-        38, 150, "Software Developer   ·   Melbourne, Australia", 20, "#ced9e9", 450
+        38, 128, "Software Developer  ·  Melbourne, Australia", 20, "#dce6fa", 520
     )
-    body += text(38, 198, "   ·   ".join(stats), 16, MUTED) + avatar(800, 122, 67)
-    panel(
-        "profile",
-        "Abhishek Shrestha · Software Developer · Melbourne, Australia",
-        body,
-        244,
+    tagline = "Exploring the software universe, one project at a time."
+    bio = (
+        "I enjoy building software, understanding how systems work and solving problems "
+        "through code. My interests include full-stack development, software architecture "
+        "and backend engineering. I’m currently pursuing my master’s in IT at RMIT University."
     )
+    body += text(38, 177, tagline, 21, GOLD, 550)
+    desktop_lines = wrap(bio, 71)
+    body += lines(38, 214, desktop_lines)
+    baseline = 214 + len(desktop_lines) * 26 + 13
+    body += text(38, baseline, stats, 16, MUTED) + astronaut(681, 53, 1.0)
+    panel("profile", title, body, baseline + 34, css=SUIT_MOTION)
 
     compact = caption("THE SUN", 26, 34)
     compact += text(26, 75, "Abhishek Shrestha", 26, WHITE, 650, spacing=-0.8)
     compact += text(26, 105, "Software Developer · Melbourne, AU", 15, "#ced9e9", 480)
-    compact += text(26, 141, " · ".join(stats), 14, MUTED) + avatar(390, 85, 44)
-    panel("profile-mobile", "Abhishek Shrestha · Software Developer", compact, 168, 460)
+    compact += astronaut(315, 1, 0.53)
+    for i, line in enumerate(wrap(tagline, 34)):
+        compact += text(26, 150 + i * 24, line, 19, GOLD, 550)
+    mobile_lines = wrap(bio, 44)
+    compact += lines(26, 209, mobile_lines, 17, 23)
+    baseline = 209 + len(mobile_lines) * 23 + 11
+    compact += text(26, baseline, stats, 15, MUTED)
+    panel("profile-mobile", title, compact, baseline + 29, 460, css=SUIT_MOTION)
 
 
 def project_card(i, project, repos):
@@ -374,21 +543,23 @@ def project_card(i, project, repos):
     edges = repo["languages"]["edges"] if repo else []
     lang = edges[0]["node"]["name"] if edges else "JavaScript"
     color = PALETTE.get(lang, ("#73a1c7",))[0]
-    body = caption(f"MOON  0{i+1}", 28, 43)
+    body = caption(f"MOON  0{i+1}", 28, 43) + text(
+        134, 43, project.category, 14, MUTED, 500
+    )
     body += f'<g transform="translate(406 39)">{circle(0,0,11,color)}{circle(0,0,11,"url(#shade)")}<ellipse class="ring" rx="19" ry="5" fill="none" stroke="#c2d1f2" stroke-width="1.3" opacity=".8"/></g>'
     body += text(28, 87, project.title, 23, WHITE, 625, spacing=-0.45)
     for j, line in enumerate(project.description):
         body += text(28, 118 + j * 22, line, 17, "#c4cfe1", 410)
     body += (
-        rect(28, 174, 21, 21, color, 5)
-        + icon(lang, 38.5, 184.5, 19)
-        + text(59, 190, project.stack, 15, MUTED, 550)
+        rect(28, 191, 21, 21, color, 5)
+        + icon(lang, 38.5, 201.5, 19)
+        + text(59, 207, project.stack, 15, MUTED, 550)
     )
     panel(
         project.slug,
         project.title + " · " + " ".join(project.description),
         body,
-        220,
+        240,
         460,
         f"""@keyframes tilt{{from{{transform:rotate(-24deg)}}to{{transform:rotate(18deg)}}}}
 .ring{{animation:tilt 5s ease-in-out -{i}s infinite alternate}}""",
@@ -419,48 +590,99 @@ def stack(ranked, mobile=False):
     )
 
 
-def activity(calendar):
-    weeks = calendar["weeks"]
-    body = caption("ORBIT LOG   ·   26 WEEKS")
-    streak = longest = active = 0
-    for week in weeks:
-        for day in week["contributionDays"]:
-            n = day["contributionCount"]
-            streak = streak + 1 if n else 0
-            longest = max(streak, longest)
-            active += bool(n)
-    for col, week in enumerate(weeks[-26:]):
-        for row, day in enumerate(week["contributionDays"]):
-            n = day["contributionCount"]
-            color = ["#171e2c", "#273976", "#455aca", "#8091ff", GOLD][min(n, 4)]
-            body += rect(38 + col * 18, 88 + row * 18, 15, 15, color, 3)
-    rows = [
-        ("ACTIVE DAYS", active),
-        ("LONGEST STREAK", f"{longest} days"),
-        ("CONTRIBUTIONS", calendar["totalContributions"]),
-    ]
-    compact = body + text(38, 248, "PAST 12 MONTHS", 14, MUTED, 600, spacing=1.4)
-    for i, (label, value) in enumerate(rows):
-        compact += text(38 + 163 * i, 289, label, 13, MUTED, 620) + text(
-            38 + 163 * i, 321, value, 25, WHITE, 730
-        )
-        body += text(567, 52 + 72 * i, label, 13, MUTED, 620, spacing=1.6) + text(
-            567, 83 + 72 * i, value, 25, WHITE, 730
-        )
-    panel(
-        "orbit-log-mobile", "26 weeks of activity and annual stats", compact, 352, 542
+TOOLS = {
+    "Frontend": [
+        ("react", "React"),
+        ("nextjs", "Next.js"),
+        ("typescript", "TypeScript"),
+        ("tailwindcss", "Tailwind CSS"),
+    ],
+    "Backend": [
+        ("nodejs", "Node.js"),
+        ("express", "Express"),
+        ("dotnetcore", "ASP.NET Core"),
+    ],
+    "Databases": [
+        ("postgresql", "PostgreSQL"),
+        ("mongodb", "MongoDB"),
+        ("microsoftsqlserver", "SQL Server"),
+    ],
+    "Tools": [("git", "Git"), ("github", "GitHub"), ("postman", "Postman")],
+}
+
+
+def technology(x, y, slug, label):
+    # Embed the local Devicon SVG so GitHub needs no external image requests.
+    svg = (ASSETS / "tech" / f"{slug}.svg").read_text()
+    if slug == "express":
+        svg = svg.replace("<svg ", '<svg fill="#edf2ff" ', 1)
+    elif slug == "github":
+        svg = svg.replace("#181616", "#edf2ff")
+    elif slug == "nextjs":
+        svg = svg.replace("<circle ", '<circle stroke="#edf2ff" stroke-width="5" ', 1)
+    ElementTree.fromstring(svg)
+    data = b64encode(svg.encode()).decode()
+    return (
+        f'<image x="{x}" y="{y-15}" width="30" height="30" href="data:image/svg+xml;base64,{data}"/>'
+        + text(x + 40, y + 6, label, 17, WHITE, 520)
     )
-    body += text(38, 241, "Daily contributions", 14, MUTED) + text(
-        567, 260, "Past 12 months", 14, MUTED
-    )
+
+
+def mission_control(mobile=False):
+    width = 460 if mobile else 932
+    x = 26 if mobile else 38
+    body = caption("MISSION CONTROL", x, 44)
+    for i, (category, items) in enumerate(TOOLS.items()):
+        y = 90 + 133 * i if mobile else 101 + 61 * i
+        if i:
+            line_y = y - (28 if mobile else 30)
+            body += (
+                f'<path d="M{x} {line_y}H{width-x}" stroke="#99b4ef" opacity=".15"/>'
+            )
+        body += text(x, y if mobile else y + 6, category, 16, MUTED, 570)
+        for j, (slug, label) in enumerate(items):
+            left = x + (j % 2) * 211 if mobile else 189 + 177 * j
+            top = y + 31 + (j // 2) * 43 if mobile else y
+            body += technology(left, top, slug, label)
     panel(
-        "orbit-log",
-        "26-week activity · "
-        + str(calendar["totalContributions"])
-        + " contributions in the past year",
+        "mission-mobile" if mobile else "mission",
+        "Mission Control · Technologies",
         body,
-        289,
+        605 if mobile else 337,
+        width,
     )
+
+
+def transmission():
+    title = "Open for transmission"
+    body = caption("TRANSMISSION", 38, 44) + text(
+        38, 91, "Let’s work together", 30, WHITE, 650, spacing=-0.6
+    )
+    body += lines(
+        38,
+        133,
+        [
+            "I’m looking for a software development internship or a junior developer role",
+            "in Melbourne. I’d love to hear about your team or a project we could build together.",
+        ],
+    )
+    compact = caption("TRANSMISSION", 26, 40) + text(
+        26, 84, "Let’s work together", 26, WHITE, 650, spacing=-0.5
+    )
+    compact += lines(
+        26,
+        122,
+        [
+            "I’m looking for a software development",
+            "internship or a junior developer role in",
+            "Melbourne. I’d love to hear about your team",
+            "or a project we could build together.",
+        ],
+        17,
+        24,
+    )
+    panel("transmission", title, body, 198)
+    panel("transmission-mobile", title, compact, 228, 460)
 
 
 def build(pages):
@@ -485,7 +707,9 @@ def build(pages):
         project_card(i, project, by_name)
     stack(ranked)
     stack(ranked, mobile=True)
-    activity(user["contributionsCollection"]["contributionCalendar"])
+    mission_control()
+    mission_control(mobile=True)
+    transmission()
 
 
 if __name__ == "__main__":
