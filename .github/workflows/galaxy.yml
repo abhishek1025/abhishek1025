@@ -1,4 +1,4 @@
-name: Refresh repository galaxy
+name: Refresh profile solar system
 
 on:
   schedule:
@@ -8,7 +8,9 @@ on:
     branches: [main]
     paths:
       - scripts/galaxy.py
-      - assets/melbourne.svg
+      - scripts/profile.graphql
+      - assets/fonts/space-grotesk.woff2
+      - assets/avatar.png
       - .github/workflows/galaxy.yml
 
 permissions:
@@ -21,13 +23,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Build chart from public repositories
+      - name: Build profile from public repositories
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/galaxy.py
       - name: Save changed stats
         run: |
-          git add assets/repositories.svg assets/repositories-static.svg assets/melbourne-static.svg
+          git add assets/solar/*.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

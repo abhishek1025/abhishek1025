@@ -1,39 +1,56 @@
-<a href="https://abhishek1025.github.io/">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/melbourne-static.svg">
-    <img src="assets/melbourne.svg" alt="Abhishek Shrestha, full-stack developer in Melbourne. A spiral galaxy above Flinders Street Station." width="100%">
-  </picture>
-</a>
-
-[**Portfolio ↗**](https://abhishek1025.github.io/)　·　[LinkedIn](https://www.linkedin.com/in/zabhishrestha)　·　[Email](mailto:abhishekshrestha1025@gmail.com)
-
-I’m Abhishek, a full-stack developer studying for a Master of Information Technology at RMIT University. I like sketching out ideas on a whiteboard with other people. One of my projects brings that experience to the browser.
-
-## Selected work
-
-**[Draw Together ↗](https://github.com/abhishek1025/Draw-Together)** · TypeScript, WebSockets<br>
-What happens when I press Undo after you’ve edited the same shape? My shared canvas checks for your changes before reverting mine.
-
-**[Developers Hub ↗](https://github.com/abhishek1025/dev-hub)** · React, Node.js<br>
-I built a Q&A platform for developers in Nepal. It ranks posts by votes and age so new questions get a chance to be seen.
-
-**[Dynamic Authorization ↗](https://github.com/abhishek1025/dynamic-authorization-system)** · C#, .NET<br>
-My API checks permissions for each action on a resource. Someone can read a tax record without being able to edit or delete it.
-
-**[Melbourne portfolio ↗](https://github.com/abhishek1025/abhishek1025.github.io)** · Astro, SVG<br>
-I built an interactive portfolio with project demos and a moving tram. The station in the banner above comes from that site.
-
-## Repository galaxy
-
+<p>
 <a href="https://github.com/abhishek1025?tab=repositories">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/repositories-static.svg">
-    <img src="assets/repositories.svg" alt="Public repositories grouped by their primary language. Open the repository list." width="100%">
+    <source media="(max-width: 650px) and (prefers-reduced-motion: reduce)" srcset="assets/solar/system-mobile-static.svg">
+    <source media="(max-width: 650px)" srcset="assets/solar/system-mobile.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/solar/system-static.svg">
+    <img src="assets/solar/system.svg" width="100%" alt="Abhishek’s solar system. Languages orbit at different speeds. Comets mark recent repository pushes.">
   </picture>
 </a>
+</p>
 
-Each public repository counts once, under its primary language on GitHub. Forks are excluded.
+<p>
+<a href="https://abhishek1025.github.io/">
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/solar/profile-mobile.svg">
+  <img src="assets/solar/profile.svg" width="100%" alt="Abhishek Shrestha · Software Developer · Melbourne, Australia">
+</picture>
+</a>
+</p>
 
-## Let’s talk
+<p align="center">
+  <a href="https://abhishek1025.github.io/camp.html"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/solar/camp-static.svg">
+    <img src="assets/solar/camp.svg" width="400" alt="Camp Inspection · Retry an inspection without duplicating the report">
+  </picture></a>
+  <a href="https://abhishek1025.github.io/draw.html"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/solar/draw-static.svg">
+    <img src="assets/solar/draw.svg" width="400" alt="Draw Together · Collaborative whiteboard with safe undo">
+  </picture></a>
+  <a href="https://abhishek1025.github.io/hub.html"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/solar/hub-static.svg">
+    <img src="assets/solar/hub.svg" width="400" alt="Developers Hub · Ranking questions for developers in Nepal">
+  </picture></a>
+  <a href="https://abhishek1025.github.io/auth.html"><picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/solar/auth-static.svg">
+    <img src="assets/solar/auth.svg" width="400" alt="Dynamic Authorization · Per-action API permissions">
+  </picture></a>
+</p>
 
-I’m looking for an internship or junior developer role in Melbourne. [Get in touch](mailto:abhishekshrestha1025@gmail.com) or [explore my work](https://abhishek1025.github.io/#work).
+<p>
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/solar/planets-mobile.svg">
+  <img src="assets/solar/planets.svg" width="100%" alt="Planets · Top five languages by share of code across public repositories">
+</picture>
+</p>
+
+<p>
+<picture>
+  <source media="(max-width: 650px)" srcset="assets/solar/orbit-log-mobile.svg">
+  <img src="assets/solar/orbit-log.svg" width="100%" alt="Orbit log · 26 weeks of GitHub activity and yearly contribution statistics">
+</picture>
+</p>
+
+[Portfolio](https://abhishek1025.github.io/) · [GitHub](https://github.com/abhishek1025) · [LinkedIn](https://www.linkedin.com/in/zabhishrestha) · [X](https://twitter.com/Mr_Abhisheikh) · [Email](mailto:abhishekshrestha1025@gmail.com)
+
+<sub>Solar System · Inspired by <a href="https://gitskins.com">GitSkins</a></sub>
